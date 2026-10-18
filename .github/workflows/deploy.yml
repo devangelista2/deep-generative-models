@@ -34,12 +34,18 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Build Jupyter Book
-        run: jupyter-book build .
+      - name: Build both course editions
+        run: |
+          jupyter-book build Unibo
+          jupyter-book build Unimore
 
-      - name: Disable Jekyll processing
-        run: New-Item -ItemType File -Path _build/html/.nojekyll -Force
-        shell: pwsh
+      - name: Assemble course website
+        run: |
+          mkdir -p _site/Unibo _site/Unimore
+          cp -a Unibo/_build/html/. _site/Unibo/
+          cp -a Unimore/_build/html/. _site/Unimore/
+          cp index.html _site/index.html
+          touch _site/.nojekyll
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -47,7 +53,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _build/html
+          path: _site
 
   deploy:
     environment:

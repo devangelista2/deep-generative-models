@@ -2,6 +2,7 @@
 data/
 **/data/
 _build/
+_site/
 .jupyter_cache/
 .pytest_cache/
 __pycache__/
@@ -58,6 +59,8 @@ mlruns/
 # Large generated image/data folders
 assets/gt/
 assets/low_probability_samples/
+**/assets/gt/
+**/assets/low_probability_samples/
 *.zip
 *.tar
 *.tar.gz
@@ -67,3 +70,5 @@ assets/low_probability_samples/
 # OS/editor noise
 **/.DS_Store
 Thumbs.db
+*.drawio.bkp
+**/_diag/
